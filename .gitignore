@@ -1,0 +1,5 @@
+# Executable
+main
+
+# Hide puzzle data, per puzzle request
+data/
