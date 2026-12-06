@@ -1,5 +1,6 @@
 # Executable
 main
+*.dSYM/
 
 # Hide puzzle data, per puzzle request
 data/
