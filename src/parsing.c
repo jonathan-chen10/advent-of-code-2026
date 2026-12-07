@@ -38,5 +38,7 @@ ArrayInt readline_ints(FILE *file) {
 int read_single_number(FILE *file) {
     char *buffer = malloc(32 * sizeof(*buffer));
     fgets(buffer, sizeof(buffer), file);
-    return atoi(buffer);
+    int result = atoi(buffer);
+    free(buffer);
+    return result;
 }
