@@ -14,8 +14,10 @@ ArrayInt to_array_int(LinkedList *list) {
         ++idx;
     }
 
-    return (ArrayInt) {
+    ArrayInt output = (ArrayInt) {
         .length = len,
         .data = nums
     };
+    reverse_in_place(&output);
+    return output;
 }

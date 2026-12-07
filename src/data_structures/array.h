@@ -15,4 +15,6 @@ typedef struct ArrayInt2D
     ArrayInt *data;
 } ArrayInt2D;
 
+void reverse_in_place(ArrayInt *arr);
+
 #endif
