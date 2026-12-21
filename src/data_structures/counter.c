@@ -68,3 +68,15 @@ int intcounter_kth_smallest(IntCounter *counter, size_t k){
     qsort(counter->counts->data, counter->counts->length, sizeof(struct IntCount), intcount_cmp);
     return ((struct IntCount *)counter->counts->data[k - 1])->value;
 }
+
+int intcounter_get(IntCounter *ctr, int value) {
+    int pos = arraylist_find_eq(
+        ctr->counts, &(struct IntCount){.value = value, .count = 0},
+        intcounter_value_match
+    );
+    if (pos == -1) {
+        return 0;
+    } else {
+        return (*(struct IntCount *)(ctr->counts->data[pos])).count;
+    }
+}

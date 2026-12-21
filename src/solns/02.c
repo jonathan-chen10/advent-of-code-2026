@@ -1,5 +1,6 @@
 #include <stdio.h>
 
+#include "data_structures/counter.h"
 #include "parsing.h"
 #include "solution.h"
 
@@ -38,9 +39,27 @@ static int solve_a(FILE *file)
 
 static int solve_b(FILE *file)
 {
-    (void)file;
-    fputs("No solution for part B implemented.\n", stderr);
-    return 0;
+    char *program = readline_str(file);
+    // We'll reuse this lol
+    IntCounter ctr = new_intcounter();
+    for (size_t i = 0; program[i] != '\0' && map_color(program[i]) != -1; ++i) {
+        intcounter_insert(&ctr, (int)program[i]);
+    }
+    const char best_order[6] = {'r', 'v', 'b', 'g', 'y', 'o'};
+    char current_color = 'r';
+    int sum = 0;
+    for (size_t i = 0; i < 6; ++i) {
+        // find the distance to the first one
+        int num_entries = intcounter_get(&ctr, (int)best_order[i]);
+        if (num_entries > 0) {
+            int offset = (map_color(best_order[i]) - map_color(current_color)) % 6;
+            if (offset <= 0) offset += 6;
+            sum += offset + (num_entries - 1) * 6;
+            current_color = best_order[i];
+        }
+    }
+    free_intcounter(&ctr);
+    return sum;
 }
 
 Solver Day2Solver = {
