@@ -1,8 +1,6 @@
 #include "parsing.h"
 
-#include "data_structures/array.h"
-#include "data_structures/conversion.h"
-#include "data_structures/linked_list.h"
+#include "data_structures/arraylist.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -11,28 +9,42 @@ const int READ_BUFFER_SIZE = 4096;
 
 char *readline_str(FILE *file) {
     char *buffer = malloc(READ_BUFFER_SIZE * sizeof(*buffer));
-    fgets(buffer, READ_BUFFER_SIZE * sizeof(*buffer), file);
+    if (fgets(buffer, READ_BUFFER_SIZE * sizeof(*buffer), file) == NULL) {
+        free(buffer);
+        return NULL;
+    }
     return buffer;
 }
 
-ArrayInt readline_ints(FILE *file) {
+ArrayList *readline_ints(FILE *file) {
     char *line = readline_str(file);
+    if (line == NULL) return NULL;
     char *current = line;
     char *endptr = 0;
-    LinkedList *nums = NULL;
+    ArrayList *numsArr = malloc(sizeof(ArrayList));
+    *numsArr = new_arraylist();
     while (1) {
-        int nextNumber = (int)strtol(current, &endptr, 10);
-        if (endptr == current) break;
+        int *numPtr = malloc(sizeof(int));
+        *numPtr = (int)strtol(current, &endptr, 10);
+        if (endptr == current) {
+            free(numPtr);
+            break;
+        }
+        insert(numsArr, numPtr);
         current = endptr;
-        int *linkedListValue = malloc(sizeof(&nextNumber));
-        *linkedListValue = nextNumber;
-        LinkedList *newNums = ll_build((void *)linkedListValue, nums);
-        nums = newNums;
     }
     free(line);
-    ArrayInt numsArr = to_array_int(nums);
-    ll_free(nums);
     return numsArr;
+}
+
+ArrayList readline_ints2D(FILE *file) {
+    ArrayList arr = new_arraylist();
+    while(1) {
+        ArrayList *nextline = readline_ints(file);
+        if (nextline == NULL) break;
+        insert(&arr, nextline);
+    }
+    return arr;
 }
 
 int read_single_number(FILE *file) {

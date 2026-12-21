@@ -1,12 +1,13 @@
 #ifndef PARSING_H
 #define PARSING_H
 
-#include "data_structures/array.h"
+#include "data_structures/arraylist.h"
 
 #include <stdio.h>
 
 char *readline_str(FILE *file);
-ArrayInt readline_ints(FILE *file);
+ArrayList *readline_ints(FILE *file);
+ArrayList readline_ints2D(FILE *file);
 
 int read_single_number(FILE *file);
 

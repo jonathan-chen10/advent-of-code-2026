@@ -1,19 +1,19 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "data_structures/array.h"
+#include "data_structures/arraylist.h"
 #include "parsing.h"
 #include "solution.h"
 
 static int solve_a(FILE *file)
 {
-    ArrayInt nums = readline_ints(file);
+    ArrayList *nums = readline_ints(file);
     long ans = 0;
-    for (size_t i = 0; i < nums.length; ++i)
+    for (size_t i = 0; i < nums->length; ++i)
     {
-        ans += nums.data[i];
+        ans += *(int *)(nums->data[i]);
     }
-    free(nums.data);
+    free_arraylist(nums);
     return ans;
 }
 
