@@ -12,6 +12,10 @@ IntCounter new_intcounter(void) {
     return res;
 }
 
+void free_intcounter(IntCounter *counter) {
+    free(counter->counts);
+}
+
 static bool intcounter_value_match(const void *a_ptr, const void *b_ptr) {
     struct IntCount *a = (struct IntCount *)a_ptr;
     struct IntCount *b = (struct IntCount *)b_ptr;

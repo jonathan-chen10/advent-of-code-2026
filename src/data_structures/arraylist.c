@@ -21,6 +21,12 @@ ArrayList new_arraylist_with_size(size_t size) {
 void free_arraylist(ArrayList *arr) {
     free(arr->data);
 }
+void free_arraylist_and_data(ArrayList *arr) {
+    for (size_t i = 0; i < arr->length; ++i) {
+        free(arr->data[i]);
+    }
+    free(arr->data);
+}
 
 void arraylist_insert(ArrayList *arr, void *el) {
     if (arr->length == arr->capacity) {

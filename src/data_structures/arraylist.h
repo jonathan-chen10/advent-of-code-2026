@@ -16,6 +16,7 @@ typedef struct ArrayList
 ArrayList new_arraylist(void);
 ArrayList new_arraylist_with_size(size_t size);
 void free_arraylist(ArrayList *arr);
+void free_arraylist_and_data(ArrayList *arr);
 
 void arraylist_insert(ArrayList *arr, void *el);
 
