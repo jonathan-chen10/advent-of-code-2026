@@ -14,6 +14,7 @@ static int solve_a(FILE *file)
         ans += *(int *)(nums->data[i]);
     }
     free_arraylist(nums);
+    free(nums);
     return ans;
 }
 

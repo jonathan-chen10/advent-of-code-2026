@@ -49,7 +49,7 @@ ArrayList readline_ints2D(FILE *file) {
 
 int read_single_number(FILE *file) {
     char *buffer = malloc(32 * sizeof(*buffer));
-    fgets(buffer, sizeof(buffer), file);
+    fgets(buffer, 32 * sizeof(*buffer), file);
     int result = atoi(buffer);
     free(buffer);
     return result;
