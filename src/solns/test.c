@@ -13,7 +13,7 @@ static int solve_a(FILE *file)
     {
         ans += *(int *)(nums->data[i]);
     }
-    free_arraylist(nums);
+    free_arraylist_and_data(nums);
     free(nums);
     return ans;
 }

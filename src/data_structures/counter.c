@@ -13,6 +13,7 @@ IntCounter new_intcounter(void) {
 }
 
 void free_intcounter(IntCounter *counter) {
+    free_arraylist_and_data(counter->counts);
     free(counter->counts);
 }
 

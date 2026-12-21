@@ -1,0 +1,6 @@
+settings set target.env-vars MallocStackLogging=1
+b exit
+breakpoint command add 1 -s python
+lldb.debugger.HandleCommand(f"platform shell leaks {frame.GetThread().GetProcess().GetProcessID()}")
+DONE
+r

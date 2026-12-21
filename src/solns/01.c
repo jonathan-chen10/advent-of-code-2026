@@ -10,6 +10,10 @@ static int solve_a(FILE *file)
 {
     ArrayList nums2D = readline_ints2D(file);
     ArrayList nums = arraylist_flatten(nums2D);
+    for (size_t i = 0; i < nums2D.length; ++i) {
+        free_arraylist(nums2D.data[i]);
+        free(nums2D.data[i]);
+    }
     free_arraylist(&nums2D);
     IntCounter ctr = new_intcounter();
     for (size_t i = 0; i < nums.length; ++i) {
