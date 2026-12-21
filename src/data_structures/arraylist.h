@@ -18,6 +18,8 @@ ArrayList new_arraylist_with_size(size_t size);
 void free_arraylist(ArrayList *arr);
 void free_arraylist_and_data(ArrayList *arr);
 
+ArrayList arraylist_from_char_array(char *data);
+
 void arraylist_insert(ArrayList *arr, void *el);
 
 size_t arraylist_find(ArrayList *arr, bool (*pred)(const void *));

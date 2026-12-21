@@ -47,6 +47,18 @@ ArrayList readline_ints2D(FILE *file) {
     return arr;
 }
 
+ArrayList readchars2D(FILE *file) {
+    ArrayList arr = new_arraylist();
+    while(1) {
+        char *nextline = readline_str(file);
+        if (nextline == NULL) break;
+        ArrayList *nextlineArr = malloc(sizeof(ArrayList));
+        *nextlineArr = arraylist_from_char_array(nextline);
+        arraylist_insert(&arr, nextlineArr);
+    }
+    return arr;
+}
+
 int read_single_number(FILE *file) {
     char *buffer = malloc(32 * sizeof(*buffer));
     fgets(buffer, 32 * sizeof(*buffer), file);

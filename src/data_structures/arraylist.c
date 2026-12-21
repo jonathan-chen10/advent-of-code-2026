@@ -35,6 +35,20 @@ void free_arraylist_and_data2D(ArrayList *arr) {
     free(arr->data);
 }
 
+ArrayList arraylist_from_char_array(char *data) {
+    size_t size = 0;
+    while (data[size] != '\0' && data[size] != '\n') ++size;
+    void **ptrs = malloc(size * sizeof(void *));
+    for (size_t i = 0; i < size; ++i) {
+        ptrs[i] = data + i * sizeof(char);
+    }
+    return (ArrayList) { 
+        .capacity = size > 0 ? size : 1, 
+        .length = size, 
+        .data = ptrs
+    };
+}
+
 void arraylist_insert(ArrayList *arr, void *el) {
     if (arr->length == arr->capacity) {
         arr->data = realloc(arr->data, 2 * arr->capacity * sizeof(void *));
