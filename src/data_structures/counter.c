@@ -56,3 +56,15 @@ int intcounter_kth_largest(IntCounter *counter, size_t k) {
     qsort(counter->counts->data, counter->counts->length, sizeof(struct IntCount), intcount_cmp);
     return ((struct IntCount *)counter->counts->data[counter->counts->length - k])->value;
 }
+
+int intcounter_kth_smallest(IntCounter *counter, size_t k){
+    if (k > counter->counts->length) {
+        fprintf(stderr, 
+            "Attempted to get %luth smallest element in counter of size %lu\n", 
+            k, counter->counts->length
+        );
+        return -1;
+    }
+    qsort(counter->counts->data, counter->counts->length, sizeof(struct IntCount), intcount_cmp);
+    return ((struct IntCount *)counter->counts->data[k - 1])->value;
+}

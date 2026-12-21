@@ -17,5 +17,6 @@ IntCounter new_intcounter(void);
 void free_intcounter(IntCounter *counter);
 void intcounter_insert(IntCounter *counter, int n);
 int intcounter_kth_largest(IntCounter *counter, size_t k);
+int intcounter_kth_smallest(IntCounter *counter, size_t k);
 
 #endif
