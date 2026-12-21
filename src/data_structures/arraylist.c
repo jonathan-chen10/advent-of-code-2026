@@ -1,4 +1,5 @@
 #include "arraylist.h"
+#include <stdbool.h>
 #include <stdlib.h>
 
 const int DEFAULT_ARRAYLIST_SIZE = 32;
@@ -21,12 +22,39 @@ void free_arraylist(ArrayList *arr) {
     free(arr->data);
 }
 
-void insert(ArrayList *arr, void *el) {
+void arraylist_insert(ArrayList *arr, void *el) {
     if (arr->length == arr->capacity) {
         arr->data = realloc(arr->data, 2 * arr->capacity * sizeof(void *));
         arr->capacity *= 2;
     }
     *(arr->data + arr->length) = el;
     ++arr->length;
+}
+
+size_t arraylist_find(ArrayList *arr, bool (*pred)(const void *)) {
+    for (size_t i = 0; i < arr->length; ++i) {
+        if (pred(arr->data[i])) return i;
+    }
+    return -1;
+}
+
+long arraylist_find_eq(
+    ArrayList *arr, const void *target, bool (*eq)(const void *, const void *)
+) {
+    for (size_t i = 0; i < arr->length; ++i) {
+        if (eq(arr->data[i], target)) return i;
+    }
+    return -1;
+}
+
+ArrayList arraylist_flatten(ArrayList arr) {
+    ArrayList res =  new_arraylist();
+    for (size_t i = 0; i < arr.length; ++i) {
+        ArrayList * current_row = (ArrayList *)(arr.data[i]);
+        for (size_t j = 0; j < current_row->length; ++j) {
+            arraylist_insert(&res, current_row->data[j]);
+        }
+    }
+    return res;
 }
 

@@ -31,13 +31,13 @@ int main(int argc, char *argv[]) {
         if (strcmp(problem, "test") == 0) {
             snprintf(input_path, sizeof(input_path), "./data/testdata/inputs/test.txt");
         } else {
-            snprintf(input_path, sizeof(input_path), "./data/testdata/inputs/%2d.txt", day);
+            snprintf(input_path, sizeof(input_path), "./data/testdata/inputs/%02d.txt", day);
         }
         char output_path[FILE_PATH_BUF_LENGTH];
         if (strcmp(problem, "test") == 0) {
             snprintf(output_path, sizeof(output_path), "./data/testdata/outputs/test.txt");
         } else {
-            snprintf(output_path, sizeof(output_path), "./data/testdata/outputs/%2d.txt", day);
+            snprintf(output_path, sizeof(output_path), "./data/testdata/outputs/%02d%c.txt", day, part);
         }
         
         FILE *input_file = fopen(input_path, "r");
@@ -66,7 +66,7 @@ int main(int argc, char *argv[]) {
         if (strcmp(problem, "test") == 0) {
             snprintf(input_path, sizeof(input_path), "./data/inputs/test.txt");
         } else {
-            snprintf(input_path, sizeof(input_path), "./data/inputs/%2d.txt", day);
+            snprintf(input_path, sizeof(input_path), "./data/inputs/%02d.txt", day);
         }
         
         FILE *input_file = fopen(input_path, "r");

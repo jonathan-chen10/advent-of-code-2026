@@ -5,14 +5,14 @@
 static int solve_a(FILE *file)
 {
     (void)file;
-    fputs("No solution for part A implemented.", stderr);
+    fputs("No solution for part A implemented.\n", stderr);
     return 0;
 }
 
 static int solve_b(FILE *file)
 {
     (void)file;
-    fputs("No solution for part B implemented.", stderr);
+    fputs("No solution for part B implemented.\n", stderr);
     return 0;
 }
 

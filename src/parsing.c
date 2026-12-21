@@ -30,7 +30,7 @@ ArrayList *readline_ints(FILE *file) {
             free(numPtr);
             break;
         }
-        insert(numsArr, numPtr);
+        arraylist_insert(numsArr, numPtr);
         current = endptr;
     }
     free(line);
@@ -42,7 +42,7 @@ ArrayList readline_ints2D(FILE *file) {
     while(1) {
         ArrayList *nextline = readline_ints(file);
         if (nextline == NULL) break;
-        insert(&arr, nextline);
+        arraylist_insert(&arr, nextline);
     }
     return arr;
 }
