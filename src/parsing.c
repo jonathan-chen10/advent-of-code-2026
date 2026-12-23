@@ -4,6 +4,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 const int READ_BUFFER_SIZE = 4096;
 
@@ -13,6 +14,9 @@ char *readline_str(FILE *file) {
         free(buffer);
         return NULL;
     }
+    // remove that pesky newline
+    size_t length = strlen(buffer);
+    buffer[length - 1] = '\0';
     return buffer;
 }
 
