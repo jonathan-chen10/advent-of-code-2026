@@ -32,9 +32,44 @@ static int solve_a(FILE *file)
 
 static int solve_b(FILE *file)
 {
-    (void)file;
-    fputs("No solution for part B implemented.\n", stderr);
-    return 0;
+    ArrayList grid = readchars2D(file);
+    int count = 0;
+    size_t height = grid.length;
+    size_t width = ((ArrayList **)(grid.data))[0]->length;
+    for (size_t rowIdx = 0; rowIdx < height; ++rowIdx) {
+        for (size_t colIdx = 0; colIdx < width; ++colIdx) {
+            char value = *(char *)((ArrayList *)grid.data[rowIdx])->data[colIdx];
+            if (value == '#') {
+                for (size_t rowOffset = 0; rowOffset < height - rowIdx; ++rowOffset) {
+                    for (size_t colOffset = 1; colOffset < width - rowIdx; ++colOffset) {
+                        if (
+                            rowIdx + rowOffset + colOffset >= height || 
+                            colIdx + colOffset  >= width || 
+                            (int)colIdx - (int)rowOffset < 0
+                        ) continue;
+                        char cmpValue1 = *(char *)((ArrayList *)grid.data[rowIdx + rowOffset])->data[colIdx + colOffset];
+                        char cmpValue2 = *(char *)((ArrayList *)grid.data[rowIdx + colOffset])->data[colIdx - rowOffset];
+                        char cmpValue3 = *(char *)((ArrayList *)grid.data[rowIdx + rowOffset + colOffset])->data[colIdx + colOffset - rowOffset];
+                        if (cmpValue1 == '#' && cmpValue2 == '#' && cmpValue3 == '#') {
+                            /*
+                            printf(
+                                "Square found at (%zu, %zu), (%zu, %zu), (%zu, %zu), (%zu, %zu)\n",
+                                rowIdx, colIdx, 
+                                rowIdx + rowOffset, colIdx + colOffset,
+                                rowIdx + rowOffset + colOffset, colIdx + colOffset - rowOffset,
+                                rowIdx + colOffset, colIdx - rowOffset
+                            ); 
+                            */
+                            ++count;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    free(((ArrayList **)(grid.data))[0]->data);
+    free_arraylist_and_data(&grid);
+    return count;
 }
 
 Solver Day3Solver = {
