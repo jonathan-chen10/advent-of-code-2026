@@ -25,8 +25,12 @@ static int solve_a(FILE *file)
             }
         }
     }
-    free(((ArrayList **)(grid.data))[0]->data);
+    for (size_t i = 0; i < grid.length; ++i) {
+        free(*((ArrayList **)(grid.data))[i]->data);
+        free(((ArrayList **)(grid.data))[i]->data);
+    }
     free_arraylist_and_data(&grid);
+    return count;
     return count;
 }
 
@@ -41,7 +45,7 @@ static int solve_b(FILE *file)
             char value = *(char *)((ArrayList *)grid.data[rowIdx])->data[colIdx];
             if (value == '#') {
                 for (size_t rowOffset = 0; rowOffset < height - rowIdx; ++rowOffset) {
-                    for (size_t colOffset = 1; colOffset < width - rowIdx; ++colOffset) {
+                    for (size_t colOffset = 1; colOffset < width - colIdx; ++colOffset) {
                         if (
                             rowIdx + rowOffset + colOffset >= height || 
                             colIdx + colOffset  >= width || 
@@ -67,7 +71,10 @@ static int solve_b(FILE *file)
             }
         }
     }
-    free(((ArrayList **)(grid.data))[0]->data);
+    for (size_t i = 0; i < height; ++i) {
+        free(*((ArrayList **)(grid.data))[i]->data);
+        free(((ArrayList **)(grid.data))[i]->data);
+    }
     free_arraylist_and_data(&grid);
     return count;
 }
