@@ -31,7 +31,6 @@ static int solve_a(FILE *file)
     }
     free_arraylist_and_data(&grid);
     return count;
-    return count;
 }
 
 static int solve_b(FILE *file)
