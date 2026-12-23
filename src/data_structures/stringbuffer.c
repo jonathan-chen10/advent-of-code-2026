@@ -20,5 +20,5 @@ void stringbuffer_append(StringBuffer *buf, const char *str) {
         assert(buf->data != NULL);
         buf->capacity *= 2;
     }
-    strncpy(&buf->data[current_length], str, new_length);
+    strncpy(&buf->data[current_length], str, new_length + 1);
 }
